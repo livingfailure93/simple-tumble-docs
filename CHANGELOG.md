@@ -4,6 +4,39 @@ All notable changes to this package.
 
 ---
 
+## [1.1.0]
+
+### Changed
+
+- **A new look for the demo: a toy town in a meadow.** The board is a teal tray of cream paving stones, walls are little
+  houses with pink roofs and holes are ponds. The cube has rounded edges, with the same six colours and shapes. The menus
+  are cream panels with real stars for the difficulty and the rating, and a toy cube rolls along the street below them.
+- **The generator's pictures match.** The 2D and 3D previews, the PNG and SVG exports and the demo's mode cards are drawn in
+  the same colours, and the solution line has a light edge so it shows on every tile. Puzzles and seeds are unchanged.
+- **Demo code:** the demo builds a ground plane under the board, and `TumbleMeshes.FaceAtlas` is gone (the cube uses
+  `ChipAtlas`). The generator's own code has no renames.
+
+### Fixed
+
+- **A message stays with its board.** One such as "That's the edge of the board." could still show on the next puzzle.
+- **The star is one shape.** Faint lines showed inside it on the cube and in the pictures.
+- **A narrow board's picture keeps its whole legend.** Long lines could run off the right edge.
+- **The demo no longer turns white in HDRP.** If its scene had been open in the editor before you pressed Play, HDRP had
+  already made the light far too bright, and the demo made it brighter still. The demo now sets the light's brightness
+  itself. Built-in and URP were never affected.
+- **Re-roll works.** The Re-roll buttons of the puzzle and pack inspectors always failed with an error in the Console:
+  they read the time limit on a background thread, which the editor refuses. The Generate window was never affected.
+- **Cancel during a re-roll cancels.** It keeps the old puzzle and stops a pack's run; it could show an error, or keep a
+  half-finished search. Running out of time now says so in plain words.
+- **Re-roll > Fallbacks no longer says "No fallback puzzles found"** when it found some but couldn't make new ones.
+- **The Generate window fits its space.** The settings column was wider than the window had planned for, which could push
+  the right edge of the puzzle, with its Copy seed button, out of view.
+- **The box for a typed shape grows with it.** It showed only the first few rows of a bigger shape.
+- **Verify and Re-roll in the puzzle inspector leave the layout alone.** Their dialog or progress bar could make Unity log
+  a layout error.
+
+---
+
 ## [1.0.0]
 
 First release.

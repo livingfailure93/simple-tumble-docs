@@ -40,7 +40,7 @@
       gates, avoid and one-way tiles, multi-face tiles, turntables, crumbling tiles and portals, on square boards or
       shaped ones. Every puzzle is rated 1 to 5 stars and can be saved as a ScriptableObject, exported as a PNG or SVG
       picture, or played in the included 3D demo.</p>
-    <div class="pill">Version 1.0, by Living Failure</div>
+    <div class="pill">Version 1.1, by Living Failure</div>
       </div>
 
 
@@ -761,7 +761,7 @@ List&lt;TumbleData&gt; puzzles = await TumbleGenerator.GenerateBatchAsync(s, 10,
         <table>
           <tr><th>Member</th><th>What it is</th></tr>
           <tr><td><code>int Width, Height</code></td><td>The board's size in cells.</td></tr>
-          <tr><td><code>List&lt;int&gt; Walls</code>, <code>Holes</code>, <code>Outside</code></td><td>Raised blocks, gaps in
+          <tr><td><code>List&lt;int&gt; Walls</code>, <code>Holes</code>, <code>Outside</code></td><td>Walls (the demo builds them as houses), gaps in
             the floor, and cells the outline cut away. The cube can't roll onto any of them.
             <code>BoardOutline Outline</code> is the outline the board was cut to.</td></tr>
           <tr><td><code>TumbleMode Mode</code></td><td>ReachGoal or StampAll.</td></tr>
@@ -1183,12 +1183,12 @@ Debug.Log(string.Join(" ", m.Moves.Select(d => "NESW"[d])));   // N N N S E S S 
           screen brings it back.</p></div></div>
         <div class="step"><div class="step-number">2</div><div class="step-content">
           <h4>Pick a mode</h4><p>Four cards, each with a picture of a small puzzle of that mode, drawn by the asset's own
-          exporter.</p></div></div>
+          exporter. A toy cube rolls along the street at the bottom of the screen.</p></div></div>
         <div class="step"><div class="step-number">3</div><div class="step-content">
           <h4>Endless or Level Pack</h4><p><strong>Endless</strong> lets you pick a <strong>Square</strong> board or
           <strong>Shapes</strong> (a cross, ring, diamond, circle, heart or L) and a difficulty from 1 to 5 stars, then
           makes a new puzzle to that order on a background thread. <strong>Level Pack</strong> shows the mode's levels as
-          numbered buttons: grey still to do, the mode's colour solved, and gold solved on par. <strong>Play</strong>
+          numbered buttons: pale still to do, the mode's colour solved, and gold with a star solved on par. <strong>Play</strong>
           starts the first level you haven't solved. The demo remembers your choices for each mode while it
           runs.</p></div></div>
         <div class="step"><div class="step-number">4</div><div class="step-content">
@@ -1277,7 +1277,7 @@ Debug.Log(string.Join(" ", m.Moves.Select(d => "NESW"[d])));   // N N N S E S S 
           <li><strong>The view:</strong> the camera frames the board in the space the HUD leaves free, in landscape or
             portrait, and again whenever the window changes shape. Turn, tilt and zoom it with the keys or the mouse, and
             when zoomed in it follows the cube.</li>
-          <li><strong>The rating</strong> on the win panel is 3 pips on par, 2 a little over (up to 2 rolls, or a quarter of
+          <li><strong>The rating</strong> on the win panel is 3 stars on par, 2 a little over (up to 2 rolls, or a quarter of
             the par on longer puzzles) and 1 beyond that.</li>
         </ul>
       </div>
@@ -1551,7 +1551,7 @@ game.Roll(Cube.East);                                  // roll from your own cod
           multi-face tiles, turntables, crumbling tiles and portals. Then it solves each puzzle exactly, stamps it with its
           proven par and a 1 to 5 star difficulty, and stores it as a ScriptableObject or exports it as a picture. A
           complete 3D demo, built entirely in code, is included.</p>
-        <p class="muted">Version 1.0, made and tested with Unity 6000.6 in URP, HDRP and the Built-in pipeline.</p>
+        <p class="muted">Version 1.1, made and tested with Unity 6000.6 in URP, HDRP and the Built-in pipeline.</p>
       </div>
 
       <div class="section">
